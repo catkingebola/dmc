@@ -25,8 +25,13 @@ header p{margin:4px 0 0}
 #pct{font-size:42px;line-height:1;font-weight:800;white-space:nowrap}
 #bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
 #bar .in{display:grid;gap:10px}
-#q,#neu{width:100%;height:48px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 14px}
+#q,#neu,#kn,#sq,#k{width:100%;height:48px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 14px}
 ::placeholder{color:var(--mute);opacity:1}
+#such{display:grid;gap:10px}
+#such.zwei{grid-template-columns:1fr 1fr}
+#k{appearance:none;font:inherit;font-weight:600;color:inherit;padding-right:36px;text-overflow:ellipsis;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%237d929d' stroke-width='2.5'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center}
+#k.an{background-color:var(--deep);border-color:var(--deep);color:#fff}
+#k option{background:var(--field);color:var(--ink)}
 #f{display:grid;grid-template-columns:.8fr 1.25fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 #f button{height:46px;border:0;background:var(--field);font-weight:600;font-size:15px;padding:0 4px;white-space:nowrap}
 #f button+button{border-left:1px solid var(--line)}
@@ -37,11 +42,35 @@ main{padding-block:14px 120px}
 #warn{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:light-dark(#fff3cd,#4a3d12)}
 #inst{width:100%;margin-bottom:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+#list,#slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
 #list button{border:0;border-radius:8px;background:var(--red);color:#fff;padding:9px 12px;text-align:left;min-height:64px}
 #list button[aria-pressed=true]{background:var(--green)}
-#list b{display:block;font-size:20px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-#list span{font-size:14px}
+#list b,#slist b{display:block;font-size:20px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#list span,#slist span{display:block;font-size:14px;line-height:1.35}
+.kn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#slist button{border:1px solid var(--line);border-radius:8px;background:var(--field);padding:8px 12px;text-align:left;min-height:68px}
+#slist button[aria-pressed=true]{background:var(--deep);border-color:#6b8797;color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.three .btn{padding:0 4px}
+.back{width:48px;height:48px;margin:0 0 0 -14px;border:0;background:none;color:#fff;flex:none}
+#vk header .in,#vs header .in{justify-content:flex-start;gap:4px;min-height:48px}
+#vs header .in{gap:16px}
+h1{overflow-wrap:anywhere}
+.kiste{border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;margin-top:14px}
+.kiste p{margin:3px 0 0}
+.kiste h2{margin:0;overflow-wrap:anywhere}
+.kopf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.kiste .two{margin:0}
+.stift{width:48px;height:48px;margin-right:-8px;border:0;background:none;flex:none}
+#vk .btn.breit{width:100%}
+#ohne{background:light-dark(#fff3cd,#4a3d12);border:0}
+#ohne .kopf{margin:0}
+#vs label{display:flex;align-items:center;gap:12px;min-height:44px}
+#vs label input{width:22px;height:22px;margin:0;accent-color:#19394c}
+#fuss{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));z-index:2}
+#fuss .btn{width:100%}
+.kb{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px 6px}
+#weg{width:100%;margin-top:14px;color:light-dark(#b3261e,#ff9c94)}
 h2{font-size:20px;line-height:1.2;margin:0 0 6px}
 #sich{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
 #sich p{margin:0 0 12px}
@@ -50,7 +79,7 @@ h2{font-size:20px;line-height:1.2;margin:0 0 6px}
 dialog{border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding:20px;width:min(420px,calc(100vw - 32px));margin-top:10vh;max-height:80vh;overflow:auto}
 dialog::backdrop{background:#000a}
 dialog label{display:block;margin-bottom:6px}
-#err{color:light-dark(#b3261e,#ff9c94);margin:8px 0 0;min-height:24px}
+#err,#kerr{color:light-dark(#b3261e,#ff9c94);margin:8px 0 0;min-height:24px}
 dialog .two{margin:8px 0 0}
 #own{list-style:none;margin:20px 0 0;padding:0}
 #own li{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:6px 0;font-weight:600}
@@ -60,16 +89,18 @@ dialog .two{margin:8px 0 0}
 #remind .btn{background:none;border-color:#6b8797}
 #remind .btn.main{background:#fff;color:#19394c}
 </style></head><body>
+<div id="vm">
 <header><div class="in"><div><h1>DMC Farbsammlung</h1><p id="sum" aria-live="polite"></p></div><div id="pct"></div></div></header>
 <div id="bar"><div class="in">
-<input id="q" type="search" autocomplete="off" placeholder="Nummer suchen, z. B. 310" aria-label="DMC-Nummer suchen">
+<div id="such"><input id="q" type="search" autocomplete="off" placeholder="Suchen" aria-label="DMC-Nummer suchen">
+<select id="k" aria-label="Nach Kiste filtern"></select></div>
 <div id="f" role="group" aria-label="Nach Status filtern">
 <button data-f="alle">Alle</button><button data-f="ja">Vorhanden</button><button data-f="nein">Fehlt</button></div>
 </div></div>
 <main class="in">
 <p id="warn" role="status" hidden></p>
 <button id="inst" class="btn main" hidden>Als App installieren</button>
-<div class="two"><button id="add" class="btn">+ Nummer</button><button id="copy" class="btn">Liste kopieren</button></div>
+<div class="three"><button id="add" class="btn">+ Nummer</button><button id="kisten" class="btn main">Kisten</button><button id="copy" class="btn">Kopieren</button></div>
 <div id="list"></div>
 <p id="none" hidden>Keine passende Nummer gefunden.</p>
 <section id="sich"><h2>Sicherung</h2>
@@ -81,6 +112,24 @@ dialog .two{margin:8px 0 0}
 <p class="mute">Der Bestand liegt nur auf diesem Handy. Wird die App deinstalliert oder werden die Browserdaten gelöscht, hilft nur eine Sicherung.</p>
 <p id="off" class="mute" hidden>Die App ist geladen und funktioniert jetzt auch ohne Internet.</p>
 </section></main>
+</div>
+<div id="vk" hidden>
+<header><div class="in"><button id="kback" class="back" aria-label="Zurück zur Farbliste"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5l-8 8 8 8"/></svg></button><h1>Kisten</h1></div></header>
+<main class="in"><button id="kneu" class="btn main breit">+ Neue Kiste</button>
+<div id="klist"></div>
+<div id="ohne" class="kiste"><div class="kopf"><div><h2>Ohne Kiste</h2><p id="on"></p></div><button id="oa" class="btn">Ansehen</button></div></div>
+</main></div>
+<div id="vs" hidden>
+<header><div class="in"><div><h1 id="st"></h1><p id="sn" aria-live="polite"></p></div></div></header>
+<div class="kb"><div class="in"><input id="sq" type="search" autocomplete="off" placeholder="Nummer suchen, z. B. 310" aria-label="DMC-Nummer suchen">
+<label><input id="so" type="checkbox">Nur Farben ohne Kiste zeigen</label></div></div>
+<main class="in"><div id="slist"></div><p id="snone" hidden>Keine passende Nummer gefunden.</p></main>
+<div id="fuss"><div class="in"><button id="fertig" class="btn main">Fertig</button></div></div></div>
+<dialog id="kdlg" aria-labelledby="kt"><form id="kform"><h2 id="kt"></h2>
+<label for="kn">Name, zum Beispiel „Rottöne“</label><input id="kn" autocomplete="off" maxlength="30">
+<p id="kerr" role="alert"></p>
+<div class="two"><button type="button" id="kclose" class="btn">Abbrechen</button><button class="btn main">Speichern</button></div>
+<button type="button" id="weg" class="btn">Kiste löschen</button></form></dialog>
 <dialog id="dlg" aria-labelledby="dt"><form id="form"><h2 id="dt">Nummer hinzufügen</h2>
 <label for="neu">DMC-Nummer</label><input id="neu" autocomplete="off" autocapitalize="characters" maxlength="10">
 <p id="err" role="alert"></p>
@@ -90,6 +139,7 @@ dialog .two{margin:8px 0 0}
 <div id="toast" role="status" hidden></div>
 <script>
 {
+const KKEY='dmc-farbsammlung-kisten';   // eigener Eintrag: Bestand (KEY) bleibt unverändert im alten Format
 const BASE='B5200 Blanc Ecru 150 151 152 153 154 157 165 166 208 209 210 211 223 225 300 304 310 311 315 316 317 318 321 327 333 334 335 340 341 347 349 351 352 353 367 368 369 400 407 414 415 433 434 435 436 437 451 452 453 470 471 498 500 501 502 503 517 520 524 543 550 552 553 554 562 563 581 598 600 602 604 606 608 611 612 613 632 646 647 666 676 677 700 702 703 712 718 720 721 722 725 726 727 728 729 732 733 738 739 740 741 742 743 745 746 747 754 760 761 762 772 775 777 778 780 782 783 791 794 797 798 800 801 807 809 813 814 816 817 818 819 820 826 834 839 841 842 869 890 895 899 902 904 905 911 918 920 922 924 926 927 928 930 931 932 935 936 938 939 945 948 950 954 955 959 961 963 964 972 976 995 996 3011 3012 3013 3024 3033 3041 3042 3045 3046 3051 3052 3053 3078 3325 3326 3328 3340 3341 3346 3347 3348 3350 3354 3363 3371 3607 3608 3609 3685 3687 3688 3706 3708 3712 3713 3716 3721 3726 3727 3733 3740 3743 3750 3752 3753 3755 3756 3760 3765 3766 3768 3770 3771 3772 3774 3776 3777 3778 3779 3782 3790 3799 3801 3803 3807 3808 3809 3810 3812 3813 3818 3819 3822 3823 3825 3826 3829 3830 3831 3841 3842 3843 3847 3853 3854 3855 3859 3865'.split(' ');
 const KEY='dmc-farbsammlung',EVERY=20,$=i=>document.getElementById(i);
 const norm=n=>n.toLowerCase().replace(/^0+(?=\d)/,'');
@@ -97,6 +147,8 @@ const plural=(n,a,b)=>n+' '+(n===1?a:b);
 // have: vorhandene Nummern, own: selbst hinzugefügte, saved: Zeit der letzten Sicherung,
 // open: Änderungen seitdem, next: ab wie vielen Änderungen erinnert wird
 let have,own,saved,open,next,filter='alle',timer,prompt=null;
+let boxes=[],place={};           // boxes: [{id,name}], place: Nummer -> Kisten-id
+let box='',view='vm',sort=null,edit=null; // box: '' alle, '-' ohne Kiste, sonst id
 const keep=new Set();   // gerade angetippte Nummern bleiben sichtbar, bis Filter oder Suche wechseln
 
 const okNr=n=>typeof n==='string'&&/^[\p{L}\d-]{1,10}$/u.test(n);
@@ -111,22 +163,37 @@ function read(){
   let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
   const c=clean(d)||{h:[],c:[]};
   have=new Set(c.h);own=c.c;saved=+d?.s||0;open=+d?.o||0;next=+d?.x||EVERY;
+  readBoxes();
 }
 function write(){
-  try{localStorage.setItem(KEY,JSON.stringify({h:[...have],c:own,s:saved,o:open,x:next}))}
+  try{localStorage.setItem(KEY,JSON.stringify({h:[...have],c:own,s:saved,o:open,x:next}));
+    if(boxes.length||localStorage.getItem(KKEY))localStorage.setItem(KKEY,JSON.stringify({k:boxes,z:place}))}
   catch{$('warn').textContent='Dieser Browser kann den Stand nicht speichern. Bitte die Seite in Chrome öffnen, nicht im Inkognito-Modus.';$('warn').hidden=false}
 }
+function cleanBoxes(d,nrs){
+  if(!d||!Array.isArray(d.k))return null;
+  const k=[],ids=new Set();
+  for(const b of d.k)if(b&&/^k\d+$/.test(b.id)&&!ids.has(b.id)&&typeof b.name==='string'&&b.name.trim()){ids.add(b.id);k.push({id:b.id,name:b.name.trim().slice(0,30)})}
+  const all=new Set(nrs),z={};
+  for(const[n,id]of Object.entries(d.z||{}))if(all.has(n)&&ids.has(id))z[n]=id;
+  return{k,z};
+}
+function readBoxes(){let d=null;try{d=JSON.parse(localStorage.getItem(KKEY))}catch{}
+  const c=cleanBoxes(d,[...BASE,...own])||{k:[],z:{}};boxes=c.k;place=c.z}
+const nameOf=n=>boxes.find(b=>b.id===place[n])?.name||'Ohne Kiste';
+const sorted=()=>[...boxes].sort((a,b)=>a.name.localeCompare(b.name,'de',{numeric:true}));
+const inBox=n=>!box||(box==='-'?!place[n]:place[n]===box);
 const rank=n=>/^\d+$/.test(n)?[1,+n]:[0,0];
 function numbers(){
   const text=n=>rank(n)[0]===0;
   return[...BASE.filter(text),...own.filter(text).sort(),...[...BASE,...own].filter(n=>!text(n)).sort((a,b)=>a-b)];
 }
-const passes=n=>norm(n).includes(norm($('q').value.trim()))&&(filter==='alle'||have.has(n)===(filter==='ja'));
+const passes=n=>inBox(n)&&norm(n).includes(norm($('q').value.trim()))&&(filter==='alle'||have.has(n)===(filter==='ja'));
 
 function build(){
   $('list').replaceChildren(...numbers().map(n=>{
     const b=document.createElement('button');b.dataset.n=n;
-    b.append(document.createElement('b'),document.createElement('span'));b.firstChild.textContent=n;return b}));
+    b.append(document.createElement('b'),document.createElement('span'),document.createElement('span'));b.firstChild.textContent=n;b.lastChild.className='kn';return b}));
   draw();
 }
 function draw(){
@@ -134,16 +201,20 @@ function draw(){
   for(const t of $('list').children){
     const n=t.dataset.n,on=have.has(n),p=passes(n),show=p||keep.has(n);
     t.hidden=!show;vis+=show;hits+=p;
-    t.setAttribute('aria-pressed',on);t.lastChild.textContent=on?'Vorhanden':'Fehlt';
+    t.setAttribute('aria-pressed',on);t.children[1].textContent=on?'Vorhanden':'Fehlt';
+    t.lastChild.textContent=nameOf(n);t.lastChild.hidden=!boxes.length;
   }
   $('pct').textContent=(Math.floor(h/total*1000)/10).toLocaleString('de-DE')+' %';
   $('sum').textContent=`${h} von ${total} vorhanden`;
-  const c={alle:total,ja:h,nein:total-h},l={alle:'Alle',ja:'Vorhanden',nein:'Fehlt'};
+  const mine=[...BASE,...own].filter(inBox),mh=mine.filter(n=>have.has(n)).length;
+  const c={alle:mine.length,ja:mh,nein:mine.length-mh},l={alle:'Alle',ja:'Vorhanden',nein:'Fehlt'};
   for(const b of $('f').children){const k=b.dataset.f;b.textContent=l[k]+' '+c[k];b.setAttribute('aria-pressed',k===filter)}
+  $('such').className=boxes.length?'zwei':'';$('k').hidden=!boxes.length;$('k').className=box?'an':'';
+  $('k').replaceChildren(...[{id:'',name:'Alle Kisten'},...sorted(),{id:'-',name:'Ohne Kiste'}].map(b=>new Option(b.name,b.id)));$('k').value=box;
   $('none').hidden=vis>0;$('copy').disabled=!hits;
   $('last').textContent=(saved?'Letzte Sicherung: '+new Date(saved).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}):'Noch keine Sicherung')
     +(open?`. ${plural(open,'Änderung','Änderungen')} seitdem.`:'.');
-  $('remind').hidden=open<next;
+  $('remind').hidden=open<next||view==='vs';
   $('rt').textContent=`${plural(open,'Änderung','Änderungen')} noch nicht gesichert.`;
 }
 function changed(){open++;write();draw()}
@@ -157,12 +228,60 @@ $('copy').onclick=async()=>{const v=numbers().filter(passes);
   try{await navigator.clipboard.writeText(v.join(', '));toast(plural(v.length,'Nummer','Nummern')+' kopiert')}
   catch{toast('Kopieren wurde vom Browser nicht erlaubt.')}};
 
+// Kisten
+$('k').onchange=()=>{box=$('k').value;keep.clear();draw()};
+function go(v,id){view=v;sort=id||null;for(const x of['vm','vk','vs'])$(x).hidden=x!==v;$('toast').hidden=true;
+  if(v==='vk')drawBoxes();if(v==='vs')buildSort();draw();scrollTo(0,0)}
+function route(){const m=location.hash.match(/^#(kisten|k\d+)$/);
+  if(!m)go('vm');else if(m[1]==='kisten')go('vk');else if(boxes.some(b=>b.id===m[1]))go('vs',m[1]);else go('vk')}
+addEventListener('hashchange',route);
+$('kisten').onclick=()=>location.hash='kisten';
+$('kback').onclick=$('fertig').onclick=()=>history.back();
+const look=id=>{box=id;filter='alle';$('q').value='';keep.clear();history.back()};
+$('oa').onclick=()=>look('-');
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function drawBoxes(){
+  const all=[...BASE,...own];
+  $('klist').replaceChildren(...sorted().map(b=>{
+    const nr=all.filter(n=>place[n]===b.id),d=el('div','kiste'),k=el('div','kopf'),t=el('div'),e=el('button','stift'),two=el('div','two'),a=el('button','btn','Ansehen'),s=el('button','btn','Einsortieren');
+    t.append(el('h2','',b.name),el('p','mute',`${plural(nr.length,'Farbe','Farben')}, ${plural(nr.filter(n=>!have.has(n)).length,'fehlt','fehlen')}`));
+    e.setAttribute('aria-label',b.name+' umbenennen oder löschen');
+    e.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5L17.5 10"/></svg>';
+    e.onclick=()=>ask(b);a.onclick=()=>look(b.id);s.onclick=()=>location.hash=b.id;
+    k.append(t,e);two.append(a,s);d.append(k,two);return d}));
+  $('on').textContent=plural(all.filter(n=>!place[n]).length,'Farbe','Farben');
+}
+function ask(b){edit=b;$('kt').textContent=b?'Kiste bearbeiten':'Neue Kiste';$('kn').value=b?b.name:'';$('kerr').textContent='';$('weg').hidden=!b;$('kdlg').showModal()}
+$('kneu').onclick=()=>ask(null);$('kclose').onclick=()=>$('kdlg').close();
+$('kform').onsubmit=e=>{e.preventDefault();const n=$('kn').value.trim().replace(/\s+/g,' ');
+  if(!n)return $('kerr').textContent='Bitte einen Namen eingeben.';
+  if(boxes.some(b=>b!==edit&&b.name.toLowerCase()===n.toLowerCase())||['ohne kiste','alle kisten'].includes(n.toLowerCase()))return $('kerr').textContent='Diesen Namen gibt es schon.';
+  $('kdlg').close();
+  if(edit){edit.name=n;changed();drawBoxes();return}
+  const id='k'+(Math.max(0,...boxes.map(b=>+b.id.slice(1)))+1);boxes.push({id,name:n});changed();location.hash=id};
+$('weg').onclick=()=>{const c=Object.values(place).filter(x=>x===edit.id).length;
+  if(!confirm(`Kiste „${edit.name}“ löschen?`+(c?` ${plural(c,'Farbe steht','Farben stehen')} dann ohne Kiste da, bleiben aber in der Liste.`:'')))return;
+  boxes=boxes.filter(b=>b!==edit);for(const n in place)if(place[n]===edit.id)delete place[n];
+  if(box===edit.id)box='';$('kdlg').close();changed();drawBoxes()};
+const skeep=new Set();
+function buildSort(){skeep.clear();$('sq').value='';$('so').checked=false;
+  $('st').textContent=`In „${boxes.find(b=>b.id===sort).name}“ einsortieren`;
+  $('slist').replaceChildren(...numbers().map(n=>{const b=el('button');b.dataset.n=n;b.append(el('b','',n),el('span','kn'));return b}));drawSort()}
+function drawSort(){const q=norm($('sq').value.trim());let v=0;
+  for(const t of $('slist').children){const n=t.dataset.n,show=norm(n).includes(q)&&(!$('so').checked||!place[n]||skeep.has(n));
+    t.hidden=!show;v+=show;t.setAttribute('aria-pressed',place[n]===sort);t.lastChild.textContent=(place[n]===sort?'✓ ':'')+nameOf(n)}
+  $('snone').hidden=v>0;$('sn').textContent=plural(Object.values(place).filter(x=>x===sort).length,'Farbe','Farben')+' in dieser Kiste'}
+$('sq').oninput=$('so').onchange=()=>{skeep.clear();drawSort()};
+$('slist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n,old=place[n];
+  if(old===sort)delete place[n];else{if(old)toast(`${n} umgezogen, war in „${nameOf(n)}“`);place[n]=sort}
+  skeep.add(n);changed();drawSort()};
+
 // Eigene Nummern
 function owns(){
   $('own').replaceChildren(...own.map(n=>{
     const li=document.createElement('li'),b=document.createElement('button');
     b.className='btn';b.type='button';b.textContent='Löschen';b.setAttribute('aria-label',n+' löschen');
-    b.onclick=()=>{if(!confirm(`Nummer ${n} löschen?`))return;own=own.filter(x=>x!==n);have.delete(n);open++;write();build();owns()};
+    b.onclick=()=>{if(!confirm(`Nummer ${n} löschen?`))return;own=own.filter(x=>x!==n);have.delete(n);delete place[n];open++;write();build();owns()};
     li.append(n,b);return li}));
 }
 $('add').onclick=()=>{$('neu').value='';$('err').textContent='';owns();$('dlg').showModal()};
@@ -173,12 +292,12 @@ $('form').onsubmit=e=>{e.preventDefault();
   if(!n)return $('err').textContent='Bitte eine Nummer eingeben.';
   if(!okNr(n))return $('err').textContent='Nur Buchstaben, Ziffern und Bindestrich sind möglich.';
   if(old)return $('err').textContent=`${old} ist schon in der Liste.`;
-  own.push(n);keep.clear();filter='alle';$('q').value='';open++;write();build();$('dlg').close();
+  own.push(n);keep.clear();filter='alle';box='';$('q').value='';open++;write();build();$('dlg').close();
   [...$('list').children].find(t=>t.dataset.n===n).scrollIntoView({block:'center'});toast(`${n} hinzugefügt`)};
 
 // Sicherung
 const stamp=()=>{const d=new Date(),z=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
-const pack=()=>new File([JSON.stringify({app:KEY,t:Date.now(),h:[...have],c:own})],`DMC_Sicherung_${stamp()}.txt`,{type:'text/plain'});
+const pack=()=>new File([JSON.stringify({app:KEY,t:Date.now(),h:[...have],c:own,k:boxes,z:place})],`DMC_Sicherung_${stamp()}.txt`,{type:'text/plain'});
 function done(){saved=Date.now();open=0;next=EVERY;write();draw()}
 function save(){
   const f=pack(),a=document.createElement('a'),u=URL.createObjectURL(f);
@@ -191,14 +310,15 @@ function pack0(){return new File(['x'],'x.txt',{type:'text/plain'})}
 $('share').onclick=async()=>{const f=pack();try{await navigator.share({files:[f],title:'DMC Sicherung'});done()}catch(e){if(e.name!=='AbortError')toast('Verschicken ging nicht. Bitte „Sicherung speichern“ nehmen.')}};
 $('load').onclick=()=>$('file').click();
 $('file').onchange=async()=>{
-  const f=$('file').files[0];if(!f)return;let d=null;
-  try{const t=await f.text(),m=t.match(/id="stand"[^>]*>([^<]*)/);d=clean(JSON.parse(m?m[1]:t))}catch{}   // auch Kopien der ersten HTML-Version
+  const f=$('file').files[0];if(!f)return;let d=null,kb=null;
+  try{const t=await f.text(),m=t.match(/id="stand"[^>]*>([^<]*)/);const j=JSON.parse(m?m[1]:t);d=clean(j);if(d)kb=cleanBoxes(j,[...BASE,...d.c])}catch{}   // auch Kopien der ersten HTML-Version
   $('file').value='';
   if(!d)return toast('Das ist keine passende Sicherung.');
-  if(!confirm(`Sicherung mit ${d.h.length} vorhandenen Farben laden? Der jetzige Stand mit ${have.size} vorhandenen Farben wird ersetzt.`))return;
-  have=new Set(d.h);own=d.c;open=0;next=EVERY;keep.clear();write();build();toast('Sicherung geladen')};
+  if(!confirm(`Sicherung mit ${d.h.length} vorhandenen Farben laden? Der jetzige Stand mit ${have.size} vorhandenen Farben wird ersetzt.`+(kb?'':' Die Kisten bleiben, sie stehen in dieser älteren Sicherung noch nicht drin.')))return;
+  have=new Set(d.h);own=d.c;if(kb){boxes=kb.k;place=kb.z}else place=cleanBoxes({k:boxes,z:place},[...BASE,...own]).z;box='';open=0;next=EVERY;keep.clear();write();build();toast('Sicherung geladen')};
 
-addEventListener('storage',e=>{if(e.key===KEY){read();build()}});
+addEventListener('storage',e=>{if(e.key===KEY||e.key===KKEY){read();build();route()}});
+if(location.hash)history.replaceState(null,'','./');
 read();build();write();
 try{navigator.storage?.persist?.().catch(()=>{})}catch{}
 
